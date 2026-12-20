@@ -3,12 +3,12 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { TIngredient } from '@/utils/types';
 
 type TInitialState = {
-  selectedIngredient: TIngredient;
+  selectedIngredient: TIngredient | null;
   ingredients: TIngredient[];
 };
 
 const initialState: TInitialState = {
-  selectedIngredient: {} as TIngredient,
+  selectedIngredient: null,
   ingredients: [],
 };
 
@@ -16,7 +16,7 @@ export const ingredientsSlice = createSlice({
   name: 'selectedIngredient',
   initialState,
   reducers: {
-    selectIngredient: (state, action: PayloadAction<TIngredient>) => {
+    selectIngredient: (state, action: PayloadAction<TIngredient | null>) => {
       state.selectedIngredient = action.payload;
     },
   },

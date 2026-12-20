@@ -3,20 +3,14 @@ import { Tab } from '@krgaa/react-developer-burger-ui-components';
 import { useState, useLayoutEffect, useRef, type RefObject } from 'react';
 import { useDispatch } from 'react-redux';
 
-import { useModal } from '@hooks/useModal';
-
-import Modal from '../modals/modal';
 import { Group } from './Group';
 import { Ingredient } from './Ingredient';
-import IngredientDetails from './ingredient-details';
 
 import type { TIngredient } from '@utils/types';
 
 import styles from './burger-ingredients.module.css';
-
-type TBurgerIngredientsProps = {
-  ingredients: TIngredient[];
-};
+import { Link } from 'react-router-dom';
+import { useGetIngredientsQuery } from '@services/api';
 
 const categories = [
   { id: 'bun', title: 'Булки' },
@@ -24,10 +18,9 @@ const categories = [
   { id: 'sauce', title: 'Соусы' },
 ];
 
-export const BurgerIngredients = ({
-  ingredients,
-}: TBurgerIngredientsProps): React.JSX.Element => {
-  const { isModalOpen, closeModal, openModal } = useModal();
+export const BurgerIngredients = (): React.JSX.Element => {
+  const { data: ingredients = [], isLoading: loading } = useGetIngredientsQuery();
+
   const dispatch = useDispatch();
   const [tabActive, setTabActive] = useState(categories[0].id);
   const mainRef = useRef<HTMLDivElement>(null);
@@ -72,14 +65,9 @@ export const BurgerIngredients = ({
 
   function handleShowDetails(ingredient: TIngredient) {
     dispatch(selectIngredient(ingredient));
-    openModal();
   }
 
-  function handleCloseIngredientDetails() {
-    dispatch(selectIngredient({}));
-    closeModal();
-  }
-
+  if (loading) return <p>Загрузка...</p>;
   return (
     <>
       <section className={styles.burger_ingredients}>
@@ -123,21 +111,18 @@ export const BurgerIngredients = ({
               category={cat.title}
             >
               {(ingredient) => (
-                <Ingredient
-                  key={ingredient._id}
-                  ingredient={ingredient}
-                  showDetails={() => handleShowDetails(ingredient)}
-                />
+                <Link to={`/ingredients/${ingredient._id}`} key={ingredient._id}>
+                  <Ingredient
+                    key={ingredient._id}
+                    ingredient={ingredient}
+                    showDetails={() => handleShowDetails(ingredient)}
+                  />
+                </Link>
               )}
             </Group>
           ))}
         </div>
       </section>
-      {isModalOpen && (
-        <Modal onClose={handleCloseIngredientDetails} title="Детали ингредиента">
-          <IngredientDetails />
-        </Modal>
-      )}
     </>
   );
 };

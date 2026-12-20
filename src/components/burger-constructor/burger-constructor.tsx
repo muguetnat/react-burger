@@ -4,6 +4,7 @@ import {
   bun,
   addIngredient,
   orderTotal,
+  clearConstructor,
 } from '@/services/constructor/constructor-slice';
 import {
   ConstructorElement,
@@ -57,6 +58,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
         ],
       }).unwrap();
       dispatch(setOrderId(response.order.number));
+      dispatch(clearConstructor({}));
     } catch {
       setCreateOrderError(() => true);
     } finally {

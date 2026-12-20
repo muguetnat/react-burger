@@ -55,6 +55,10 @@ export const constructorSlice = createSlice({
         state.ingredients = list;
       }
     },
+    clearConstructor: (state, _) => {
+      state.ingredients = [];
+      state.bun = null;
+    },
   },
   selectors: {
     ingredients: (state) => state.ingredients,
@@ -85,7 +89,7 @@ export const constructorSlice = createSlice({
   },
 });
 
-export const { addIngredient, removeIngredient, sortIngredients } =
+export const { addIngredient, removeIngredient, sortIngredients, clearConstructor } =
   constructorSlice.actions;
 export const { ingredients, bun, ingredientCounter, orderTotal } =
   constructorSlice.selectors;
