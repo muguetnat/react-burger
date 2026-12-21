@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate, type Location } from 'react-router-dom';
 
 import {
   Button,
@@ -9,19 +9,30 @@ import { useFormWithValidation } from '@hooks/use-form-with-validation.ts';
 import { useLoginMutation } from '@services/auth/api.js';
 import styles from './pages.module.css';
 import Typography from '@/components/shared/typography';
+
 const initialValues = {
   email: '',
   password: '',
 };
 
+interface TLocationState {
+  from?: Location;
+}
+
 export const LoginPage = () => {
   const [login, { isLoading, error }] = useLoginMutation();
   const { values, handleChange } = useFormWithValidation(initialValues);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = (location.state as TLocationState | null)?.from?.pathname || '/';
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    try {await login(values);}
-    catch {}
+    try {
+      await login(values).unwrap();
+      navigate(from, { replace: true });
+    } catch {}
   };
 
   return (

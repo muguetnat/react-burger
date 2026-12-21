@@ -45,15 +45,11 @@ const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       {
-        index: true,
+        path: '/',
         element: <HomePage />,
-      },
-      {
-        path: 'ingredients',
-        element: <Outlet />,
         children: [
           {
-            path: ':id',
+            path: 'ingredients/:id',
             element: <IngredientDetails />,
           },
         ],

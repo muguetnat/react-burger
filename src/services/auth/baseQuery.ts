@@ -60,7 +60,7 @@ export const baseQueryWithRefresh: BaseQueryFn<
     };
 
     if (token) {
-      headers.Authorizations = token;
+      headers.Authorization = token;
     }
 
     const options = {

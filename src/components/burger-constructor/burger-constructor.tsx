@@ -27,6 +27,8 @@ import OrderDetails from './order-details';
 import type { TIngredient } from '@utils/types';
 
 import styles from './burger-constructor.module.css';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { selectUser } from '@/services/user/slice';
 
 export const BurgerConstructor = (): React.JSX.Element => {
   const { isModalOpen, closeModal, openModal } = useModal();
@@ -37,6 +39,9 @@ export const BurgerConstructor = (): React.JSX.Element => {
   const burgerBun = useSelector(bun);
   const ref = useRef<HTMLDivElement>(null);
   const total = useSelector(orderTotal);
+  const navigate = useNavigate();
+  const user = useSelector(selectUser);
+  const location = useLocation();
 
   const [, dropRef] = useDrop(() => ({
     accept: 'ingredient',
@@ -47,6 +52,10 @@ export const BurgerConstructor = (): React.JSX.Element => {
   dropRef(ref);
 
   async function createOrder() {
+    if (!user) {
+      navigate('/login', { state: { from: location } });
+      return;
+    }
     if (!burgerBun || ingredientsList?.length === 0) return;
     setCreateOrderError(false);
     try {

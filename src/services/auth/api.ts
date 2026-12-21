@@ -61,14 +61,17 @@ export const authApi = createApi({
         return null;
       },
     }),
-    passwordResetReset: builder.mutation<TResetResponse, {password: string, token: string}>({
+    passwordResetReset: builder.mutation<
+      TResetResponse,
+      { password: string; token: string }
+    >({
       query: ({ password, token }) => ({
         url: 'password-reset/reset',
         method: 'POST',
         body: JSON.stringify({ password, token }),
       }),
     }),
-    passwordReset: builder.mutation<TResetResponse, {email: string}>({
+    passwordReset: builder.mutation<TResetResponse, { email: string }>({
       query: (email) => ({
         url: 'password-reset',
         method: 'POST',

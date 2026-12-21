@@ -45,12 +45,11 @@ export const ProfilePage = () => {
           </ul>
         </nav>
 
-        <p className={clsx(styles.hint, 'text_color_inactive')}>
-          <Typography
-            text="В этом разделе вы можете изменить свои персональные данные"
-            type="default"
-          />
-        </p>
+        <Typography
+          text="В этом разделе вы можете изменить свои персональные данные"
+          type="default"
+          extraClass={clsx(styles.hint, 'text_color_inactive')}
+        />
       </aside>
       <div className={styles.menu_content}>
         <Outlet />
