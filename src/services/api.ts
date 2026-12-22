@@ -1,20 +1,17 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi } from '@reduxjs/toolkit/query/react';
 
 import type { TIngredientsResponse, TOrderRequest, TOrderResponse } from './types';
 import type { TIngredient } from '@/utils/types';
-
-const API_URL = 'https://new-stellarburgers.education-services.ru/api';
+import { baseQueryWithRefresh } from '@services/auth/baseQuery.ts';
 
 export const ingredientsApi = createApi({
   reducerPath: 'ingredientsApi',
   tagTypes: ['INGREDIENTS'],
-  baseQuery: fetchBaseQuery({
-    baseUrl: API_URL,
-  }),
+  baseQuery: baseQueryWithRefresh,
   endpoints: (builder) => ({
     getIngredients: builder.query<TIngredient[], void>({
       query: () => ({
-        url: '/ingredients',
+        url: 'ingredients',
       }),
       transformResponse: (response: TIngredientsResponse) => {
         return response.data.map((item) => ({ ...item, counter: 0 }));
@@ -22,10 +19,10 @@ export const ingredientsApi = createApi({
       providesTags: ['INGREDIENTS'],
     }),
     orders: builder.mutation<TOrderResponse, TOrderRequest>({
-      query: (body) => ({
-        url: `/orders`,
+      query: (ingredients) => ({
+        url: `orders`,
         method: 'POST',
-        body,
+        body: JSON.stringify(ingredients),
       }),
       invalidatesTags: ['INGREDIENTS'],
     }),

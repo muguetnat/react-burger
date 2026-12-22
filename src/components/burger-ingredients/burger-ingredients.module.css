@@ -60,6 +60,11 @@
     padding-top: 24px;
     padding-bottom: 40px;
     padding-left: 16px;
+
+    a:any-link {
+      color: inherit;
+      text-decoration: unset;
+    }
   }
 }
 

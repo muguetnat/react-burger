@@ -1,30 +1,97 @@
-import { DndProvider } from 'react-dnd';
-import { HTML5Backend } from 'react-dnd-html5-backend';
-
+import { useEffect } from 'react';
 import { AppHeader } from '@components/app-header/app-header';
-import { BurgerConstructor } from '@components/burger-constructor/burger-constructor';
-import { BurgerIngredients } from '@components/burger-ingredients/burger-ingredients';
-import Typography from '@components/shared/typography';
-import { useGetIngredientsQuery } from '@services/api';
-
 import styles from './app.module.css';
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
 
-export const App = (): React.JSX.Element => {
-  const { data = [], isLoading: loading } = useGetIngredientsQuery();
+import {
+  LoginPage,
+  RegisterPage,
+  ForgotPasswordPage,
+  ResetPasswordPage,
+  ProfileOrderPage,
+  ProfilePage,
+  FeedPage,
+  NotFoundPage,
+  HomePage,
+} from '@/pages';
+import IngredientDetails from '../burger-ingredients/ingredient-details';
+import { ProfileMainPage } from '@/pages/profile-main';
+import { ProtectedRoute } from './protected-route';
+import { useAppDispatch } from '@services/store.ts';
+import { checkUserAuth } from '@/services/user/actions.ts';
 
-  if (loading) return <p>Загрузка...</p>;
+export function App() {
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(checkUserAuth());
+  }, [dispatch]);
+
+  return <RouterProvider router={router} />;
+}
+
+const AppLayout = () => {
   return (
     <div className={styles.app}>
       <AppHeader />
-      <Typography type="large" extraClass={styles.title} text="Соберите бургер" />
-      <DndProvider backend={HTML5Backend}>
-        <main className={`${styles.main} pl-5 pr-5`}>
-          <BurgerIngredients ingredients={data} />
-          <BurgerConstructor />
-        </main>
-      </DndProvider>
+      <Outlet />
     </div>
   );
 };
 
-export default App;
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <AppLayout />,
+    children: [
+      {
+        path: '/',
+        element: <HomePage />,
+        children: [
+          {
+            path: 'ingredients/:id',
+            element: <IngredientDetails />,
+          },
+        ],
+      },
+      {
+        path: 'register',
+        element: <ProtectedRoute component={<RegisterPage />} onlyUnAuth />,
+      },
+      {
+        path: 'login',
+        element: <ProtectedRoute component={<LoginPage />} onlyUnAuth />,
+      },
+      {
+        path: 'forgot-password',
+        element: <ProtectedRoute component={<ForgotPasswordPage />} onlyUnAuth />,
+      },
+      {
+        path: 'reset-password',
+        element: <ProtectedRoute component={<ResetPasswordPage />} onlyUnAuth />,
+      },
+      {
+        path: 'feed',
+        element: <FeedPage />,
+      },
+      {
+        path: '*',
+        element: <NotFoundPage />,
+      },
+      {
+        path: 'profile',
+        element: <ProtectedRoute component={<ProfilePage />} />,
+        children: [
+          {
+            index: true,
+            element: <ProfileMainPage />,
+          },
+          {
+            path: 'orders',
+            element: <ProfileOrderPage />,
+          },
+        ],
+      },
+    ],
+  },
+]);
