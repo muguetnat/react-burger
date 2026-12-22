@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ingredientsApi } from './api.ts';
 import { constructorSlice } from './constructor/constructor-slice.ts';
 import { orderSlice } from './constructor/order-slice.ts';
-import { ingredientsSlice } from './ingredients/slice.ts';
 import { authApi } from './auth/api.ts';
 import { userSlice } from './user/slice.ts';
 import { userApi } from './user/api.ts';
@@ -12,7 +11,6 @@ import { userApi } from './user/api.ts';
 const rootReducer = combineSlices(
   authApi,
   ingredientsApi,
-  ingredientsSlice,
   constructorSlice,
   orderSlice,
   userSlice,

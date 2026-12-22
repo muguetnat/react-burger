@@ -13,12 +13,10 @@ import styles from './burger-ingredients.module.css';
 type IngredientProps = {
   ingredient: TIngredient;
   counter?: number;
-  showDetails: () => void;
 };
 
 export const Ingredient = ({
   ingredient,
-  showDetails,
 }: IngredientProps): React.JSX.Element => {
   const { name, price, image } = ingredient;
   const counter = useSelector(ingredientCounter);
@@ -31,7 +29,7 @@ export const Ingredient = ({
   dragRef(ref);
 
   return (
-    <div className={styles.ingredient_container} onClick={showDetails} ref={ref}>
+    <div className={styles.ingredient_container} ref={ref}>
       {counter[ingredient._id] > 0 && (
         <Counter count={counter[ingredient._id]} size="default" />
       )}

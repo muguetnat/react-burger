@@ -1,29 +1,27 @@
-import { selectedIngredient } from '@/services/ingredients/slice';
-import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import Typography from '@components/shared/typography';
 
 import NutricientsItem from './nutricients-item';
 import Modal from '../modals/modal';
-import { useDispatch } from 'react-redux';
 
 import styles from './burger-ingredients.module.css';
-import { selectIngredient } from '@/services/ingredients/slice';
+import { useGetIngredientsQuery } from '@/services/api';
 
 export default function IngredientDetails() {
-  const ingredient = useSelector(selectedIngredient);
-
-  const dispatch = useDispatch();
-  const { image, name, calories, proteins, fat, carbohydrates } = ingredient || {};
   const navigate = useNavigate();
+  const { data: ingredients = []} = useGetIngredientsQuery();
+
+  const { id } = useParams();
+  const ingredient = ingredients.find(i => i._id === id);
 
   function handleCloseIngredientDetails() {
-    dispatch(selectIngredient(null));
-    navigate(-1);
+    navigate('/', {replace: true});
   }
 
   if (!ingredient) return null;
+  const { image, name, calories, proteins, fat, carbohydrates } = ingredient || {};
+
 
   return (
     <Modal onClose={handleCloseIngredientDetails} title="Детали ингредиента">

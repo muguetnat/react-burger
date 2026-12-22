@@ -1,12 +1,9 @@
-import { selectIngredient } from '@/services/ingredients/slice';
 import { Tab } from '@krgaa/react-developer-burger-ui-components';
 import { useState, useLayoutEffect, useRef, type RefObject } from 'react';
-import { useDispatch } from 'react-redux';
 
 import { Group } from './Group';
 import { Ingredient } from './Ingredient';
 
-import type { TIngredient } from '@utils/types';
 
 import styles from './burger-ingredients.module.css';
 import { Link } from 'react-router-dom';
@@ -21,7 +18,6 @@ const categories = [
 export const BurgerIngredients = (): React.JSX.Element => {
   const { data: ingredients = [], isLoading: loading } = useGetIngredientsQuery();
 
-  const dispatch = useDispatch();
   const [tabActive, setTabActive] = useState(categories[0].id);
   const mainRef = useRef<HTMLDivElement>(null);
   const categoriesRef: Record<string, RefObject<HTMLDivElement | null>> = {
@@ -62,10 +58,6 @@ export const BurgerIngredients = (): React.JSX.Element => {
       mainRect.removeEventListener('scroll', handleIngredientsScroll);
     };
   }, [tabActive]);
-
-  function handleShowDetails(ingredient: TIngredient) {
-    dispatch(selectIngredient(ingredient));
-  }
 
   if (loading) return <p>Загрузка...</p>;
   return (
@@ -115,7 +107,6 @@ export const BurgerIngredients = (): React.JSX.Element => {
                   <Ingredient
                     key={ingredient._id}
                     ingredient={ingredient}
-                    showDetails={() => handleShowDetails(ingredient)}
                   />
                 </Link>
               )}
